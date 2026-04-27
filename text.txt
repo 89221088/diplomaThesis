@@ -1,0 +1,20 @@
+
+sentiment_pipeline = pipeline('sentiment-analysis', model='nlptown/bert-base-multilingual-uncased-sentiment')
+
+text = "The movie was absolutely fantastic! I loved every moment of it."
+
+result = sentiment_pipeline(text)[0]
+
+label_map = {
+    '1 star': 'Very Negative',
+    '2 stars': 'Negative',
+    '3 stars': 'Neutral',
+    '4 stars': 'Positive',
+    '5 stars': 'Very Positive'
+}
+
+custom_label = label_map[result['label']]
+confidence_percentage = result['score'] * 100
+
+print(f"Sentiment: {custom_label}")
+print(f"Confidence: {confidence_percentage:.2f}%")
