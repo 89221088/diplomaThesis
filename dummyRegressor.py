@@ -79,9 +79,10 @@ print(len(df))
 # i think data is filled with 5s  
 import matplotlib.pyplot as plt
 
-df['review/score'].hist()
-plt.title("Rating Distribution")
-plt.show()  
+
+#df['review/score'].hist()
+#plt.title("Rating Distribution")
+#plt.show()  
 
 
 

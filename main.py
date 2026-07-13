@@ -1,7 +1,13 @@
 import pandas as pd
-import numpy as np 
+import numpy as np  
+import os
 
-df = pd.read_csv("data/books_data.csv")
+#BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+#file_path = os.path.join(BASE_DIR, "data", "books_data.csv")
+
+#df = pd.read_csv(file_path)
+
+df = pd.read_csv("../data/books_data.csv")
 
 #print(df.head())
 #print(df.shape)
@@ -19,8 +25,8 @@ for category_list in df["categories"].dropna():
 
 #print(all_categories)
 
-with open("data/unique_categories.txt", "w", encoding="utf-8") as f:
-    for cat in sorted(all_categories):
+with open("../data/unique_categories.txt", "w", encoding="utf-8") as f:
+  for cat in sorted(all_categories):
         f.write(cat + "\n")
 
 
@@ -28,23 +34,23 @@ with open("data/unique_categories.txt", "w", encoding="utf-8") as f:
 
 fiction_df = df[df["categories"].str.contains("fiction", case=False, na=False)]
 
-fiction_df.to_csv("data/books_fiction_only.csv", index=False)
+fiction_df.to_csv("../data/books_fiction_only.csv", index=False)
 
 #print(fiction_df.shape)
 #print(fiction_df.head())
 
 
-dfr = pd.read_csv("data/Books_rating.csv") 
+dfr = pd.read_csv("../data/Books_rating.csv") 
 
 
-print(dfr.head())
-print(dfr.shape)
-print(dfr.columns)
+#print(dfr.head())
+#print(dfr.shape)
+#print(dfr.columns)
 
-print(dfr.isnull().sum()) 
+#print(dfr.isnull().sum()) 
 
 
-fiction_books = pd.read_csv("data/books_fiction_only.csv")
+fiction_books = pd.read_csv("../data/books_fiction_only.csv")
 
 fiction_books = fiction_books.copy()
 fiction_books["Title"] = fiction_books["Title"].str.strip().str.lower()
@@ -60,14 +66,14 @@ dfr,
 ) 
 
 
-
+#print("merged df head")
 #print(merged_df.head()) 
 
 
 #print(merged_df["Title"].count) 
 
-print(merged_df.shape)
-print(merged_df.columns)
+#print(merged_df.shape)
+#print(merged_df.columns)
 
 
 important_colums = [
@@ -79,16 +85,23 @@ important_colums = [
     "review/summary", 
     "review/text", 
     "description", 
-    "ratingsCount"
+    "ratingsCount", 
+    "Price"
 ]
 
 merged_df[important_colums].to_csv(
-    "data/fiction_books_merged.csv",
-    index=False
-) 
+    "../data/fiction_books_merged.csv",
+    index=False  
+)  
+
+
+print(merged_df[important_colums].head)  
+print(merged_df[important_colums].shape)  
+
+
 ##this is fine, cleaned data, created merged dataset that i will use 
 
-df_model = merged_df[["User_id", "Title", "review/score"]].dropna()
+df_model = merged_df[["User_id", "Title", "review/score"]].dropna() 
 
 df_model["review/score"] = pd.to_numeric(df_model["review/score"])
 
