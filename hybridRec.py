@@ -15,6 +15,7 @@ nltk.download('punkt_tab')
 
 
 df = pd.read_csv("smallSample.csv")  
+df = df.sample(n=300,random_state=42).reset_index(drop=True) 
 
 
 df['review'] = df['review/summary'].astype(str) + ' ' + df['review/text'].astype(str)
