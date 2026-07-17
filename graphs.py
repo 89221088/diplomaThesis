@@ -6,13 +6,48 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 
-df = pd.read_csv("../data/fiction_books_merged.csv", low_memory=False) 
+#INFO ABOUT THE DATASET 
 
 
-df = pd.read_csv("../data/fiction_books_merged.csv")
 
+
+df = pd.read_csv("smallSample.csv", low_memory=False) 
 print(df.columns)
 print(df.head())
+
+print("number of rows")
+print(len(df)) 
+
+
+print(df.shape) 
+
+
+
+print("ignore")
+df = pd.read_csv("../data/fiction_books_merged.csv", low_memory=False) 
+print(df.columns)
+print(df.head())
+
+print("number of rows")
+print(len(df)) 
+
+
+print(df.shape) 
+
+#print("how many ratings and how many reviews total")
+#print(df["review/score"].value_counts()) 
+#print(df["review/text"].value_counts())  
+
+
+
+
+book = "0595344550"
+
+book_df = df[df["Id"] == book]
+
+print("Number of reviews:", len(book_df)) 
+
+
 
 info_df = pd.DataFrame({
     "Field": df.columns,

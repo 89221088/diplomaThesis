@@ -126,7 +126,7 @@ def analyze_review(review):
     return results 
 
 
-review = df["review/text"].iloc[12] 
+review = df["review/text"].iloc[10] 
 
 print(review)
 

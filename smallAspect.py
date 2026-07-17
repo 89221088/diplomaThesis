@@ -23,18 +23,18 @@ print('text is : Great book')
 print(scores) 
 
 # import dataset
-df = pd.read_csv("smallSample.csv") 
+df = pd.read_csv("smallSample.csv")  #working with 50 000 reviews. 
 print(df.shape)
 #print head 
 print(df.head())  
  
 
-df = df.sample(n=300, random_state=42).reset_index(drop=True) #resets the index 
+#df = df.sample(n=300, random_state=42).reset_index(drop=True) #resets the index 
 
-print(df.head())
+#print(df.head())
 
-print("taking random 5000 rows for practice")
-print(df.shape)
+#print("taking random 5000 rows for practice")
+#print(df.shape)
 
 #nlp = spacy.load('en_core_web_lg', parse=True, tag=True, entity=True)  that == old version 
 nlp = spacy.load('en_core_web_lg')
@@ -66,15 +66,42 @@ all_aspects = []
 all_sentiments = []
 
 
-df['review']=df['review/summary'] +df['review/text']
+#df['review']=df['review/summary'] +df['review/text']
 
+
+import nltk
+
+nltk.download('punkt_tab')
+
+# Combine summary and review text
+df['review1'] = (
+    df['review/summary'].fillna('') + ". " +
+    df['review/text'].fillna('')
+)
+
+# Split every review into sentences
+df['review'] = df['review1'].apply(
+    lambda x: nltk.sent_tokenize(str(x))
+)
 
 competitors = ['other books']
 aspect_terms = [] 
 comp_terms = []
 easpect_terms = []
 ecomp_terms = []
-enemy = []  #will not be using th== i think
+enemy = []  #will not be using th== i think 
+
+
+
+def clean_review(x):
+    if isinstance(x, list):
+        return " ".join(x)
+    elif pd.isna(x):
+        return ""
+    else:
+        return str(x)
+
+df['review'] = df['review'].apply(clean_review)
 for x in tqdm(range(len(df['review']))):
     amod_pairs = []
     advmod_pairs = []

@@ -98,7 +98,7 @@ merged_df[important_colums].to_csv(
 print(merged_df[important_colums].head)  
 print(merged_df[important_colums].shape)  
 
-
+##after this we are bulting the model, i will probably move it in another file 
 ##this is fine, cleaned data, created merged dataset that i will use 
 
 df_model = merged_df[["User_id", "Title", "review/score"]].dropna() 

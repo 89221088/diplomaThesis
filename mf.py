@@ -14,7 +14,10 @@ import numpy
 print(numpy.__version__) 
 
 # import dataset
-df = pd.read_csv("../data/fiction_books_merged.csv") 
+ #df = pd.read_csv("../data/fiction_books_merged.csv") 
+
+
+df = pd.read_csv("smallSample.csv") 
 
 #print head 
 print(df.head())  
