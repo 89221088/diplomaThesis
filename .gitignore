@@ -20,4 +20,14 @@ venv/
 Thumbs.db
 
 # Secrets
-.env
+.env 
+
+# Large files
+best_model_state.bin
+review_text.csv
+
+# Large datasets
+*.csv
+
+#keep
+!aspects_small_sample1.csv

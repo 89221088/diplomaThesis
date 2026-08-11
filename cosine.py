@@ -24,7 +24,7 @@ scaler = StandardScaler()
 
 #df1 = pd.read_csv("books_with_aspect_sentiments.csv") 
 
-df = pd.read_csv("aspects_small_sample.csv") #50 000 reviews
+#df = pd.read_csv("aspects_small_sample.csv") #50 000 reviews
 
 #df = df.sample(n=5000,random_state=42).reset_index(drop=True) 
 
@@ -322,10 +322,6 @@ from surprise import Dataset, Reader, SVD
 
 
 
-# -----------------------------
-# 1. Train/Test split
-# -----------------------------
-
 train_df, test_df = train_test_split(
     df,
     test_size=0.2,
@@ -334,9 +330,6 @@ train_df, test_df = train_test_split(
 
 
 
-# -----------------------------
-# 2. Create SVD training data
-# -----------------------------
 
 reader = Reader(
     rating_scale=(1,5)
@@ -361,10 +354,6 @@ trainset = data.build_full_trainset()
 
 
 
-# -----------------------------
-# 3. Train SVD model
-# -----------------------------
-
 model = SVD(
     n_factors=50,
     n_epochs=30,
@@ -377,10 +366,6 @@ model.fit(trainset)
 
 
 
-# -----------------------------
-# 4. Create book aspect profiles
-# -----------------------------
-
 book_aspects = (
     train_df
     .groupby("Id")[aspect_cols]
@@ -390,9 +375,6 @@ book_aspects = (
 
 
 
-# -----------------------------
-# 5. Calculate book similarity
-# -----------------------------
 
 #scaler = StandardScaler()
 
@@ -433,7 +415,7 @@ def hybrid_score(user_id, candidate_book, alpha=0.15):
             sim = similarity_df.loc[rated_book, candidate_book]
             similarities.append((sim, row["review/score"]))
 
-    # Keep only the 5 most similar books
+    #keep only the 5 most similar books
     similarities = sorted(
         similarities,
         key=lambda x: x[0],
@@ -543,13 +525,7 @@ def explain_recommendation(user_id, candidate_book, top_k=3):
     )
 
     return explanations[:top_k]
-# -----------------------------
-# 7. Example recommendations
-# -----------------------------
 
-# -----------------------------
-# 7. Generate recommendations
-# -----------------------------
 
 user_id = train_df["User_id"].iloc[0]
 
@@ -615,9 +591,7 @@ for book, score in recommendations[:10]:
 
     print()
 
-# -----------------------------
-# 8. Evaluate Hybrid Model
-# -----------------------------
+
 
 
 actual = []
